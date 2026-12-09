@@ -4,21 +4,6 @@ A small, local-only Python command-line tool for recording devices, their
 operating systems, open services, and patch status. It assigns each device a
 transparent, rule-based risk score and saves inventory data as JSON.
 
-## Two-week project milestones
-
-### Week 1 — Inventory foundation
-
-- Added `Asset` and `AssetInventory` classes.
-- Captured device names, operating systems, open services, and patch status.
-- Built a case-insensitive asset dictionary and nested service-risk breakdown.
-- Implemented JSON save/load with a versioned file format.
-
-### Week 2 — Risk scoring and usable CLI
-
-- Added a documented scoring rubric and Low/Medium/High/Critical bands.
-- Added an interactive menu for adding, listing, inspecting, updating, removing,
-  saving, and loading devices.
-- Added automated tests for scoring, validation, duplicate names, and persistence.
 
 ## Requirements and run
 
