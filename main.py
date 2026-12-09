@@ -93,7 +93,7 @@ def run() -> None:
             "5) Remove device\n"
             "6) Save\n"
             "7) Load\n"
-            "0) Save and quit"
+            "0) Save and quit\n"
         )
         choice = input("Choose an action: ").strip()
         if choice == "0":
