@@ -7,7 +7,7 @@ from pathlib import Path
 from asset_risk import Asset, AssetInventory, PATCH_STATUSES
 
 
-DEFAULT_FILE = Path("assets.csv")
+DEFAULT_FILE = Path("assets.json")
 
 
 def show_assets(inventory: AssetInventory) -> None:

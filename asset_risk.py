@@ -2,16 +2,14 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-import numpy as np
-import pandas as pd
 
-
+SCHEMA_VERSION = 1
 PATCH_STATUSES = ("Current", "Behind", "Unknown", "Overdue")
-CSV_COLUMNS = ("name", "operating_system", "services", "patch_status")
 
 SERVICE_RISK: dict[str, int] = {
     "telnet": 18,
@@ -92,14 +90,14 @@ class Asset:
             service: SERVICE_RISK.get(service.casefold(), 4)
             for service in self.services
         }
-        service_risk = int(np.clip(np.sum(np.fromiter(service_risks.values(), dtype=int)), 0, 30))
+        service_risk = min(sum(service_risks.values()), 30)
         patch_risk = {
             "Current": 0,
             "Behind": 15,
             "Unknown": 20,
             "Overdue": 30,
         }[self.patch_status]
-        score = int(np.clip(operating_system_risk + service_risk + patch_risk, 0, 100))
+        score = min(100, operating_system_risk + service_risk + patch_risk)
 
         if score >= 75:
             level = "Critical"
@@ -178,34 +176,27 @@ class AssetInventory:
 
     def save(self, path: str | Path) -> None:
         target = Path(path)
-        records = [asset.to_dict() for asset in self.all_assets()]
-        frame = pd.DataFrame(records, columns=CSV_COLUMNS)
-        if not frame.empty:
-            frame["services"] = frame["services"].apply(lambda items: "|".join(items))
-        target.parent.mkdir(parents=True, exist_ok=True)
-        frame.to_csv(target, index=False)
+        data = {
+            "schema_version": SCHEMA_VERSION,
+            "assets": {key: asset.to_dict() for key, asset in self.assets.items()},
+        }
+        target.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
     @classmethod
     def load(cls, path: str | Path) -> AssetInventory:
-        source = Path(path)
-        frame = pd.read_csv(source, dtype=str, keep_default_na=False)
-        missing = set(CSV_COLUMNS).difference(frame.columns)
-        if missing:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or data.get("schema_version") != SCHEMA_VERSION:
             raise ValueError(
-                "CSV inventory is missing columns: " + ", ".join(sorted(missing))
+                f"Unsupported or invalid inventory file (expected schema {SCHEMA_VERSION})."
             )
+        records = data.get("assets")
+        if not isinstance(records, dict):
+            raise ValueError("Inventory file must contain an assets object.")
+
         inventory = cls()
-        for record in frame.loc[:, CSV_COLUMNS].to_dict("records"):
-            services = [
-                service.strip()
-                for service in str(record["services"]).split("|")
-                if service.strip()
-            ]
-            asset = Asset(
-                name=record["name"],
-                operating_system=record["operating_system"],
-                services=services,
-                patch_status=record["patch_status"],
-            )
+        for key, record in records.items():
+            asset = Asset.from_dict(record)
+            if key != inventory._key(asset.name):
+                raise ValueError(f"Asset key does not match device name {asset.name!r}.")
             inventory.add_asset(asset)
         return inventory
