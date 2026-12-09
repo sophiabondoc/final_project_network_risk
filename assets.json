@@ -1,13 +1,33 @@
 {
   "schema_version": 1,
   "assets": {
-    "poopy": {
-      "name": "poopy",
-      "operating_system": "Microsoft",
+    "old-server": {
+      "name": "Old-Server",
+      "operating_system": "Windows 7",
       "services": [
-        "poop"
+        "rdp",
+        "smb",
+        "telnet"
+      ],
+      "patch_status": "Overdue"
+    },
+    "laptop-01": {
+      "name": "Laptop-01",
+      "operating_system": "Windows 11",
+      "services": [
+        "https"
       ],
       "patch_status": "Current"
+    },
+    "web-server": {
+      "name": "Web-Server",
+      "operating_system": "Ubuntu 22.04",
+      "services": [
+        "ssh",
+        "http",
+        "https"
+      ],
+      "patch_status": "Unknown"
     }
   }
 }
