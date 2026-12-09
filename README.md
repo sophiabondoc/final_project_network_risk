@@ -1,4 +1,4 @@
-# Network Asset Risk Inventory
+# Network Device Inventory and Risk Scorer
 
 A small, local-only Python command-line tool for recording devices, their
 operating systems, open services, and patch status. It assigns each device a
