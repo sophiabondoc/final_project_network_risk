@@ -2,7 +2,7 @@
 
 A small, local-only Python command-line tool for recording devices, their
 operating systems, open services, and patch status. It assigns each device a
-transparent, rule-based risk score and saves inventory data as JSON.
+transparent, rule-based risk score and stores inventory data as CSV.
 
 ## Two-week project milestones
 
@@ -11,7 +11,7 @@ transparent, rule-based risk score and saves inventory data as JSON.
 - Added `Asset` and `AssetInventory` classes.
 - Captured device names, operating systems, open services, and patch status.
 - Built a case-insensitive asset dictionary and nested service-risk breakdown.
-- Implemented JSON save/load with a versioned file format.
+- Implemented CSV save/load with pandas and NumPy-based scoring.
 
 ### Week 2 — Risk scoring and usable CLI
 
@@ -22,14 +22,19 @@ transparent, rule-based risk score and saves inventory data as JSON.
 
 ## Requirements and run
 
-- Python 3.10 or newer; no third-party packages required.
+- Python 3.10 or newer.
+- Install dependencies:
+
+```powershell
+python -m pip install -r requirements.txt
+```
 - From the project directory, run:
 
 ```powershell
 python main.py
 ```
 
-The program reads and writes `assets.json` in the current directory. Use menu
+The program reads and writes `assets.csv` in the current directory. Use menu
 option `0` to save and quit, or `6` and `7` to save/load at any time.
 
 Run the tests with:
@@ -55,5 +60,5 @@ These are simple prioritization heuristics, not vulnerability findings. The
 tool does not scan, connect to, or probe devices, and its OS cue list is not a
 comprehensive support-lifecycle database. Confirm asset facts and validate
 priorities with your organization's security process. Inventory data is stored
-locally as plain JSON; protect the file according to your organization's
+locally as a plain CSV file; protect the file according to your organization's
 requirements.

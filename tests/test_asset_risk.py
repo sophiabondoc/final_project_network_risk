@@ -1,4 +1,3 @@
-import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -49,7 +48,7 @@ class AssetRiskTests(unittest.TestCase):
         inventory = AssetInventory()
         inventory.add_asset(Asset("Laptop-1", "Windows 11", ["https"], "Current"))
         with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "assets.json"
+            path = Path(directory) / "assets.csv"
 
             inventory.save(path)
             loaded = AssetInventory.load(path)
@@ -66,12 +65,12 @@ class AssetRiskTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "already exists"):
             inventory.add_asset(Asset("switch-1", "Linux", [], "Current"))
 
-    def test_rejects_invalid_inventory_schema(self):
+    def test_rejects_missing_csv_columns(self):
         with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "assets.json"
-            path.write_text(json.dumps({"schema_version": 99, "assets": {}}))
+            path = Path(directory) / "assets.csv"
+            path.write_text("name,operating_system\nLaptop-1,Windows 11")
 
-            with self.assertRaisesRegex(ValueError, "Unsupported"):
+            with self.assertRaisesRegex(ValueError, "missing columns"):
                 AssetInventory.load(path)
 
 
