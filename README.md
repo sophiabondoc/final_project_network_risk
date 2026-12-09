@@ -40,5 +40,4 @@ These are simple prioritization heuristics, not vulnerability findings. The
 tool does not scan, connect to, or probe devices, and its OS cue list is not a
 comprehensive support-lifecycle database. Confirm asset facts and validate
 priorities with your organization's security process. Inventory data is stored
-locally as plain JSON; protect the file according to your organization's
-requirements.
+locally as plain JSON.
