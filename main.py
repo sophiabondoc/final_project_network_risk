@@ -86,9 +86,14 @@ def run() -> None:
     while True:
         print(
             "\nNetwork Asset Risk Inventory\n"
-            "1) Add device   2) List devices   3) Risk breakdown\n"
-            "4) Update patch status   5) Remove device\n"
-            "6) Save   7) Load   0) Save and quit"
+            "1) Add device\n"
+            "2) List devices\n"
+            "3) Risk breakdown\n"
+            "4) Update patch status\n"
+            "5) Remove device\n"
+            "6) Save\n"
+            "7) Load\n"
+            "0) Save and quit"
         )
         choice = input("Choose an action: ").strip()
         if choice == "0":
